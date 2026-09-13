@@ -24,7 +24,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <link rel="stylesheet" href="/assets/css/styles.css">
-    <link rel="stylesheet" href="/assets/css/output.css">
+    <script src="/assets/js/localTailwind.js"></script>
     <style>
         .floating {
             animation: floating 8s ease-in-out infinite;
@@ -156,7 +156,7 @@
                                             disabled
                                             id="name" 
                                             x-model="contactForm.name"
-                                            class="w-full border rounded-lg py-3 px-4 form-input focus:outline-none focus:ring-2 focus:ring-primary transition duration-300"
+                                            class="w-full border rounded-lg py-3 px-4 form-input focus:outline-none focus:ring-2 focus:ring-primary transition duration-300 disabled:bg-gray-100 disabled:cursor-not-allowed"
                                             :class="formErrors.name ? 'border-red-500' : 'border-gray-300'"
                                         >
                                         <p x-show="formErrors.name" class="text-red-500 text-sm mt-1" x-text="formErrors.name"></p>
@@ -169,7 +169,7 @@
                                             disabled
                                             id="email" 
                                             x-model="contactForm.email"
-                                            class="w-full border rounded-lg py-3 px-4 form-input focus:outline-none focus:ring-2 focus:ring-primary transition duration-300"
+                                            class="w-full border rounded-lg py-3 px-4 form-input focus:outline-none focus:ring-2 focus:ring-primary transition duration-300 disabled:bg-gray-100 disabled:cursor-not-allowed"
                                             :class="formErrors.email ? 'border-red-500' : 'border-gray-300'"
                                         >
                                         <p x-show="formErrors.email" class="text-red-500 text-sm mt-1" x-text="formErrors.email"></p>
@@ -182,7 +182,7 @@
                                             disabled 
                                             id="phone" 
                                             x-model="contactForm.phone"
-                                            class="w-full border border-gray-300 rounded-lg py-3 px-4 form-input focus:outline-none focus:ring-2 focus:ring-primary transition duration-300"
+                                            class="w-full border border-gray-300 rounded-lg py-3 px-4 form-input focus:outline-none focus:ring-2 focus:ring-primary transition duration-300 disabled:bg-gray-100 disabled:cursor-not-allowed"
                                         >
                                     </div>
                                     
@@ -192,7 +192,7 @@
                                             disabled
                                             id="service" 
                                             x-model="contactForm.service"
-                                            class="w-full border border-gray-300 rounded-lg py-3 px-4 form-input focus:outline-none focus:ring-2 focus:ring-primary transition duration-300"
+                                            class="w-full border border-gray-300 rounded-lg py-3 px-4 form-input focus:outline-none focus:ring-2 focus:ring-primary transition duration-300 disabled:bg-gray-100 disabled:cursor-not-allowed"
                                         >
                                             <option value="">Выберите услугу</option>
                                             <option value="delivery">Доставка из Китая</option>
@@ -211,15 +211,23 @@
                                         disabled
                                         rows="5" 
                                         x-model="contactForm.message"
-                                        class="w-full border rounded-lg py-3 px-4 form-input focus:outline-none focus:ring-2 focus:ring-primary transition duration-300"
+                                        class="w-full border rounded-lg py-3 px-4 form-input focus:outline-none focus:ring-2 focus:ring-primary transition duration-300 disabled:bg-gray-100 disabled:cursor-not-allowed"
                                         :class="formErrors.message ? 'border-red-500' : 'border-gray-300'"
                                     ></textarea>
                                     <p x-show="formErrors.message" class="text-red-500 text-sm mt-1" x-text="formErrors.message"></p>
                                 </div>
                                 
-                                <button disabled type="submit" class="w-full bg-primary hover:bg-blue-700 text-white font-bold py-3 px-4 rounded-lg transition duration-300">
+                                <button disabled type="submit" class="w-full bg-gray-400 text-white font-bold py-3 px-4 rounded-lg cursor-not-allowed transition duration-300">
                                     Отправить сообщение
                                 </button>
+
+                                <!-- Уведомление об отключении формы -->
+                                <div class="mt-4 p-4 bg-amber-50 border-l-4 border-amber-500 text-amber-900 rounded-r-lg text-sm flex items-start space-x-3">
+                                    <i class="fas fa-info-circle text-amber-500 text-lg mt-0.5 flex-shrink-0"></i>
+                                    <p>
+                                        <strong>Обратите внимание:</strong> В настоящее время форма отключена, не обрабатывает и не собирает персональные данные в связи с требованиями Федерального закона «О персональных данных» № 152-ФЗ.
+                                    </p>
+                                </div>
                             </form>
                         </div>
                         
