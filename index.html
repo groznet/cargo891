@@ -1,899 +1,244 @@
 <!DOCTYPE html>
-<html lang="ru" x-data="{ 
-    mobileMenuOpen: false, 
-    servicesDropdownOpen: false,
-    blogDropdownOpen: false,
-    currentLanguage: 'ru',
-    activeTestimonial: 0,
-    activeFaq: null
-  }" 
-  x-init="
-    $watch('activeTestimonial', value => {
-      setInterval(() => activeTestimonial = (activeTestimonial + 1) % 3, 5000)
-    })
-  ">
+<html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cargo891 - Логистика и доставка грузов из Китая</title>
-    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <link rel="stylesheet" href="/assets/css/styles.css">
-    <script src="/assets/js/localTailwind.js"></script>
+    <meta name="description" content="Cargo891 — доставка грузов из Китая с 2012 года: поиск поставщиков и фабрик, выкуп товара, складское хранение, авиа-, морская, ж/д и автодоставка.">
+    <link rel="icon" href="/assets/images/logo-sm.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Montserrat:wght@500;600;700&display=swap">
+    <link rel="stylesheet" href="/assets/css/site.css">
+    <script defer src="/assets/js/main.js"></script>
 </head>
-<body class="bg-gray-50">
-    <!-- Header -->
-    <header id="header-wrapper" class="bg-white shadow-md sticky top-0 z-50"></header>
+<body>
+    <header id="site-header" class="site-header"></header>
 
     <main>
-
-        <!-- Hero section -->
-        <section
-        class="relative text-white overflow-hidden"
-        x-data="{ currentSlide: 0, slideTotal: 3, direction: 'right' }"
-        style="background-image: url('assets/images/header-bg.jpg'); background-size: cover; background-position: center;">
-        <!-- Overlay gradient -->
-            <div class="absolute inset-0 bg-gradient-to-br from-blue-900 to-blue-700 opacity-80"></div>            <!-- Gradient + SVG overlay -->
-            <div class="absolute inset-0 bg-gradient-to-r from-blue-800 to-primary opacity-80"></div>
-            <div class="absolute inset-0 opacity-20">
-                <div class="absolute inset-0" style="background-image: url('data:image/svg+xml,%3Csvg width=&quot;60&quot; height=&quot;60&quot; viewBox=&quot;0 0 60 60&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;%3E%3Cg fill=&quot;none&quot; fill-rule=&quot;evenodd&quot;%3E%3Cg fill=&quot;%23ffffff&quot; fill-opacity=&quot;0.1&quot;%3E%3Cpath d=&quot;M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z&quot;/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');"></div>
-            </div>
-
-            <!-- Slider container -->
-            <div class="relative container mx-auto px-4 py-16 sm:px-6 sm:py-12 lg:py-16 lg:px-8">
-                <!-- Slides -->
-                <div class="relative z-10">
-                    <!-- Slide 1 -->
-                    <div x-show="currentSlide === 0" x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0 transform translate-x-8" x-transition:enter-end="opacity-100 transform translate-x-0" x-transition:leave="transition ease-in duration-300" x-transition:leave-start="opacity-100 transform translate-x-0" x-transition:leave-end="opacity-0 transform -translate-x-8" class="flex flex-col lg:flex-row items-center">
-                        <div class="lg:w-1/2 text-center lg:text-left mb-10 lg:mb-0 lg:pr-12">
-                            <span class="inline-block bg-blue-500 bg-opacity-20 text-sm font-semibold py-1 px-3 rounded-full mb-4">Доверяют с 2012</span>
-                            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-4">Глобальные решения по логистике</h1>
-                            <p class="text-xl text-blue-100 mb-8 max-w-lg mx-auto lg:mx-0">Эффективная, надежная доставка грузов по всему миру с отслеживанием в реальном времени и премиальным сервисом.</p>
-                            <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
-                                <a href="/contact/index.html" class="bg-white text-blue-700 hover:bg-blue-50 font-semibold py-3 px-8 rounded-lg transition-all duration-300 transform hover:-translate-y-1 shadow-lg hover:shadow-xl">Начать</a>
-                                <a href="/about/index.html" class="border-2 border-white text-white hover:bg-white hover:bg-opacity-10 font-semibold py-3 px-8 rounded-lg transition-all duration-300">Узнать больше</a>
-                            </div>
-                        </div>
-                        <div class="lg:w-1/2 flex justify-center">
-                            <!-- <img src="/assets/images/services/shipping.jpg" alt="Доставка грузов" class="rounded-xl shadow-2xl w-full max-w-md"> -->
-                            <img src="/assets/images/blog/cargo891-2.jpg" alt="Экспресс-доставка" class="rounded-xl shadow-2xl w-full max-w-md">
-                        </div>
+        <!-- 1. Hero -->
+        <section class="hero">
+            <div class="wrap">
+                <div>
+                    <p class="eyebrow">Доставка грузов из Китая с 2012 года</p>
+                    <h1>Логистика из Китая — <em>от поставщика до двери</em></h1>
+                    <p class="hero__lead">Находим поставщиков и фабрики, выкупаем и проверяем товар, храним на складе и доставляем авиа, морем, железной дорогой или автотранспортом — с таможенным оформлением.</p>
+                    <div class="btn-row">
+                        <a href="/contact/" class="btn btn--primary">Получить консультацию</a>
+                        <a href="/services/" class="btn">Наши услуги</a>
                     </div>
-
-                    <!-- Slide 2 -->
-                    <div x-show="currentSlide === 1" x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0 transform translate-x-8" x-transition:enter-end="opacity-100 transform translate-x-0" x-transition:leave="transition ease-in duration-300" x-transition:leave-start="opacity-100 transform translate-x-0" x-transition:leave-end="opacity-0 transform -translate-x-8" class="flex flex-col lg:flex-row items-center">
-                        <div class="lg:w-1/2 text-center lg:text-left mb-10 lg:mb-0 lg:pr-12">
-                            <span class="inline-block bg-blue-500 bg-opacity-20 text-sm font-semibold py-1 px-3 rounded-full mb-4">Быстро и безопасно</span>
-                            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-4">Экспресс-доставка в быстрые сроки</h1>
-                            <p class="text-xl text-blue-100 mb-8 max-w-lg mx-auto lg:mx-0">Приоритетные варианты доставки с гарантированными сроками и премиальной обработкой.</p>
-                            <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
-                                <a href="/contact/index.html" class="bg-white text-blue-700 hover:bg-blue-50 font-semibold py-3 px-8 rounded-lg transition-all duration-300 transform hover:-translate-y-1 shadow-lg hover:shadow-xl">Запросить расчет</a>
-                                <a href="/services/index.html#html" class="border-2 border-white text-white hover:bg-white hover:bg-opacity-10 font-semibold py-3 px-8 rounded-lg transition-all duration-300">Посмотреть услуги</a>
-                            </div>
-                        </div>
-                        <div class="lg:w-1/2 flex justify-center">
-                            <!-- <img src="/assets/images/services/logistics.jpg" alt="Экспресс-доставка" class="rounded-xl shadow-2xl w-full max-w-md"> -->
-                            <img src="/assets/images/blog/cargo891-1.jpg" alt="Доставка грузов" class="rounded-xl shadow-2xl w-full max-w-md">
-                        </div>
-                    </div>
-
-                    <!-- Slide 3 -->
-                    <div x-show="currentSlide === 2" x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0 transform translate-x-8" x-transition:enter-end="opacity-100 transform translate-x-0" x-transition:leave="transition ease-in duration-300" x-transition:leave-start="opacity-100 transform translate-x-0" x-transition:leave-end="opacity-0 transform -translate-x-8" class="flex flex-col lg:flex-row items-center">
-                        <div class="lg:w-1/2 text-center lg:text-left mb-10 lg:mb-0 lg:pr-12">
-                            <span class="inline-block bg-blue-500 bg-opacity-20 text-sm font-semibold py-1 px-3 rounded-full mb-4">Складские решения</span>
-                            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-4">Умные складские помещения</h1>
-                            <p class="text-xl text-blue-100 mb-8 max-w-lg mx-auto lg:mx-0">Современные склады с контролем климата и умным управлением запасами. Мы обеспечиваем оптимальные условия хранения.</p>
-                            <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
-                                <a href="/contact/index.html" class="bg-white text-blue-700 hover:bg-blue-50 font-semibold py-3 px-8 rounded-lg transition-all duration-300 transform hover:-translate-y-1 shadow-lg hover:shadow-xl">Забронировать место</a>
-                                <a href="" class="border-2 border-white text-white hover:bg-white hover:bg-opacity-10 font-semibold py-3 px-8 rounded-lg transition-all duration-300">Посмотреть виртуальный тур</a>
-                            </div>
-                        </div>
-                        <div class="lg:w-1/2 flex justify-center">
-                            <img src="/assets/images/services/storage.jpg" alt="Складское хранение" class="rounded-xl shadow-2xl w-full max-w-md">
-                        </div>
-                    </div>
+                    <ul class="hero__facts">
+                        <li><strong>С 2012 года</strong>на рынке логистики</li>
+                        <li><strong>Авиа · море · ж/д · авто</strong>любой вид транспорта</li>
+                        <li><strong>Персональный менеджер</strong>на всех этапах</li>
+                    </ul>
                 </div>
-
-                <!-- Trust indicators -->
-                <div class="mt-16 lg:mt-20 text-center">
-                    <p class="text-blue-200 text-sm uppercase tracking-wider mb-6">Нам доверяют лидеры отрасли</p>
-                    <div class="flex flex-wrap justify-center items-center gap-8 md:gap-12 opacity-80">
-                        <div class="h-8 w-32 bg-blue-800 rounded"></div>
-                        <div class="h-8 w-32 bg-blue-800 rounded"></div>
-                        <div class="h-8 w-32 bg-blue-800 rounded"></div>
-                        <div class="h-8 w-32 bg-blue-800 rounded"></div>
-                    </div>
-                    
-                    <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-6 text-blue-200">
-                        <div class="flex items-center">
-                            <div class="flex text-yellow-400 mr-2">
-                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
-                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
-                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
-                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
-                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
-                            </div>
-                            <span>4.9/5 из 1200+ отзывов</span>
-                        </div>
-                        <div class="hidden sm:block h-6 w-px bg-blue-600"></div>
-                        <div class="flex items-center">
-                            <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
-                            <span>1000+ доставок ежемесячно</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Slider controls -->
-                <div class="absolute inset-y-0 left-0 z-20 flex items-center pl-4">
-                    <button @click="currentSlide = (currentSlide - 1 + slideTotal) % slideTotal" class="bg-white/5 bg-opacity-10 hover:bg-opacity-20 text-white p-3 rounded-full transition-all duration-300 transform hover:scale-110 focus:outline-none" aria-label="Предыдущий слайд">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
-                    </button>
-                </div>
-                <div class="absolute inset-y-0 right-0 z-20 flex items-center pr-4">
-                    <button @click="currentSlide = (currentSlide + 1) % slideTotal" class="bg-white/5 bg-opacity-10 hover:bg-opacity-20 text-white p-3 rounded-full transition-all duration-300 transform hover:scale-110 focus:outline-none" aria-label="Следующий слайд">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
-                    </button>
-                </div>
-
-                <!-- Slide indicators -->
-                <div class="absolute bottom-6 left-0 right-0 z-20 flex justify-center space-x-3">
-                    <template x-for="i in slideTotal">
-                        <button @click="currentSlide = i - 1" class="h-3 w-3 rounded-full transition-all duration-300" :class="{ 'bg-white': currentSlide === i - 1, 'bg-white bg-opacity-30': currentSlide !== i - 1 }" :aria-label="'Перейти к слайду ' + i"></button>
-                    </template>
-                </div>
-            </div>
-
-            <!-- Auto-advance slides (every 5 seconds) -->
-            <div x-init="setInterval(() => { currentSlide = (currentSlide + 1) % slideTotal }, 5000)"></div>
-        </section>
-        <!-- End: Hero section -->
-
-        <!-- Gallery Preview Section -->
-        <section class="py-16 bg-white" x-data="{
-                images: [],
-                async init() {
-                    const res = await fetch('data/gallery.json');
-                    const data = await res.json();
-                    this.images = data.images.slice(-3); // last 6 (newest)
-                }
-            }">
-            <div class="container mx-auto px-4">
-                <div class="flex flex-col md:flex-row justify-between items-center mb-10">
-                    <h2 class="text-3xl font-bold text-dark mb-4 md:mb-0">Наши работы</h2>
-                    <a href='gallery.html'
-                    class="bg-primary text-white hover:bg-blue-800 font-semibold py-3 px-6 rounded-lg transition-all duration-300 transform hover:-translate-y-1">
-                        Смотреть всю галерею
-                    </a>
-                </div>
-
-                <div class="grid grid-cols-2 md:grid-cols-3 gap-6">
-                    <template x-for="i in images" :key="i">
-                        <div class="rounded-xl overflow-hidden">
-                            <img :src="`assets/images/gallery/${i}.jpg`"
-                                :alt="`Пример работы ${i}`"
-                                class="w-full h-56 object-cover rounded-xl transition-transform duration-500 hover:scale-105">
-                        </div>
-                    </template>
-                </div>
+                <figure class="hero__media">
+                    <div class="img-frame"><img src="/assets/images/tracking.jpg" alt="Команда Cargo891 в офисе" width="1280" height="960" fetchpriority="high"></div>
+                    <figcaption class="meta">Команда Cargo891 за работой</figcaption>
+                </figure>
             </div>
         </section>
 
-        <!-- Testimonials -->
-        <section class="py-16 testimonial-bg">
-            <div class="container mx-auto px-4">
-                <div x-data="{
-                        images: [],
-                        selectedImage: null,
-                        async init() {
-                            const res = await fetch('data/reviews.json');
-                            const data = await res.json();
-                            // newest first
-                            this.images = data.images.reverse().slice(0, 10);
-                        }
-                    }"
-                >
-                    <!-- Heading -->
-                    <div class="flex justify-between items-center mb-12 text-center">
-                        <h2 class="text-3xl font-bold text-dark ">Что клиенты говорят</h2>
+        <!-- 2. Latest activities (rendered from /data/updates.json) -->
+        <section class="section section--soft" aria-labelledby="updates-title">
+            <div class="wrap">
+                <div class="section-head">
+                    <div>
+                        <p class="eyebrow">Последние события</p>
+                        <h2 id="updates-title">Cargo891 в работе</h2>
                     </div>
-
-                    <!-- Grid (10 images, 5+5) -->
-                    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
-                        <template x-for="i in images" :key="i">
-                            <div class="testimonial-card bg-gray-50 rounded-xl overflow-hidden cursor-pointer">
-                                <div class="relative overflow-hidden">
-                                    <img :src="`assets/images/reviews/${i}.jpg`"
-                                        :alt="`Отзыв ${i}`"
-                                        class="w-full h-64 object-contain bg-gray-200 transition-transform duration-300 hover:scale-105"
-                                        @click="selectedImage = `assets/images/reviews/${i}.jpg`">
-                                </div>
-                            </div>
-                        </template>
-                    </div>
-
-                    <!-- Lightbox -->
-                    <div x-show="selectedImage"
-                        x-transition
-                        class="fixed inset-0 bg-black bg-opacity-80 flex items-center justify-center z-50"
-                        @click="selectedImage = null">
-                        <img :src="selectedImage" class="max-w-full max-h-full rounded-lg shadow-lg">
-                        <button class="absolute top-6 right-6 text-white text-3xl" 
-                                @click.stop="selectedImage = null">
-                            &times;
-                        </button>
-                    </div>
-
-                    <!-- View All Button -->
-                    <div class="text-center mt-8">
-                        <a href="reviews.html" 
-                        class="bg-primary hover:bg-blue-700 text-white font-semibold py-3 px-8 rounded-lg transition-all duration-300">
-                            Смотреть все отзывы
-                        </a>
-                    </div>
+                    <p>Выставки, визиты на производство и встречи с партнёрами — что мы делаем для клиентов прямо сейчас.</p>
                 </div>
-               
+                <div class="updates" data-updates="featured" data-limit="4"></div>
             </div>
         </section>
 
-        <!-- Key Services Overview -->
-        <section class="py-16 bg-gray-50" x-data="{ activeTab: 'all' }">
-            <div class="container mx-auto px-4">
-                <!-- Section Heading -->
-                <div class="text-center max-w-3xl mx-auto mb-12">
-                    <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">Наши услуги</h2>
-                    <p class="text-lg text-gray-600">Cargo891 предоставляет полный спектр логистических услуг с 2012 года. Наша команда профессионалов гарантирует надежность, скорость и индивидуальный подход к каждому клиенту.</p>
+        <!-- 3. Services -->
+        <section class="section" aria-labelledby="services-title">
+            <div class="wrap">
+                <div class="section-head">
+                    <div>
+                        <p class="eyebrow">Услуги</p>
+                        <h2 id="services-title">Полный цикл работы с Китаем</h2>
+                    </div>
+                    <a class="link-arrow" href="/services/">Все услуги</a>
                 </div>
-
-                <!-- Tab Navigation -->
-                <div class="flex flex-wrap justify-center mb-10 gap-2">
-                    <button 
-                        @click="activeTab = 'all'" 
-                        :class="activeTab === 'all' ? 'bg-primary text-white' : 'bg-white text-gray-700 hover:bg-gray-100'"
-                        class="px-5 py-2 rounded-full transition-colors duration-300 font-medium"
-                    >
-                        Все услуги
-                    </button>
-                    <button 
-                        @click="activeTab = 'delivery'" 
-                        :class="activeTab === 'delivery' ? 'bg-primary text-white' : 'bg-white text-gray-700 hover:bg-gray-100'"
-                        class="px-5 py-2 rounded-full transition-colors duration-300 font-medium"
-                    >
-                        Доставка
-                    </button>
-                    <button 
-                        @click="activeTab = 'support'" 
-                        :class="activeTab === 'support' ? 'bg-primary text-white' : 'bg-white text-gray-700 hover:bg-gray-100'"
-                        class="px-5 py-2 rounded-full transition-colors duration-300 font-medium"
-                    >
-                        Поддержка
-                    </button>
-                    <button 
-                        @click="activeTab = 'financial'" 
-                        :class="activeTab === 'financial' ? 'bg-primary text-white' : 'bg-white text-gray-700 hover:bg-gray-100'"
-                        class="px-5 py-2 rounded-full transition-colors duration-300 font-medium"
-                    >
-                        Финансовые услуги
-                    </button>
-                </div>
-
-                <!-- Services Grid -->
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                    <!-- Logistics Service -->
-                    <div 
-                        class="service-card group" 
-                        x-show="activeTab === 'all' || activeTab === 'delivery'"
-                        x-transition:enter="transition ease-out duration-300"
-                        x-transition:enter-start="opacity-0 transform scale-95"
-                        x-transition:enter-end="opacity-100 transform scale-100"
-                    >
-                        <div class="relative">
-                            <div class="bg-blue-100 w-16 h-16 rounded-xl flex items-center justify-center mb-5 group-hover:bg-blue-200 transition-colors duration-300">
-                                <i class="fas fa-truck-loading text-blue-600 text-2xl"></i>
-                            </div>
-                            <span class="bg-green-100 text-green-800 text-xs font-medium px-2.5 py-0.5 rounded absolute top-0 right-0">Популярно</span>
-                        </div>
-                        <h3 class="text-xl font-bold text-gray-800 mb-3">Логистика</h3>
-                        <p class="text-gray-600 mb-4">Полный комплекс логистических услуг: от планирования маршрутов до управления цепочками поставок.</p>
-                        <a href="/services/index.html#logistics" class="text-primary font-medium inline-flex items-center group-hover:underline">
-                            Подробнее
-                            <i class="fas fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform duration-300"></i>
-                        </a>
-                    </div>
-
-                    <!-- Delivery Service -->
-                    <div 
-                        class="service-card group" 
-                        x-show="activeTab === 'all' || activeTab === 'delivery'"
-                        x-transition:enter="transition ease-out duration-300"
-                        x-transition:enter-start="opacity-0 transform scale-95"
-                        x-transition:enter-end="opacity-100 transform scale-100"
-                    >
-                        <div class="bg-blue-100 w-16 h-16 rounded-xl flex items-center justify-center mb-5 group-hover:bg-blue-200 transition-colors duration-300">
-                            <i class="fas fa-shipping-fast text-blue-600 text-2xl"></i>
-                        </div>
-                        <h3 class="text-xl font-bold text-gray-800 mb-3">Доставка</h3>
-                        <p class="text-gray-600 mb-4">Быстрая и надежная доставка грузов из Китая любым транспортом: авиа, море, ж/д или авто.</p>
-                        <a href="/services/index.html#delivery" class="text-primary font-medium inline-flex items-center group-hover:underline">
-                            Подробнее
-                            <i class="fas fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform duration-300"></i>
-                        </a>
-                    </div>
-
-                    <!-- Storage Service -->
-                    <div 
-                        class="service-card group" 
-                        x-show="activeTab === 'all' || activeTab === 'delivery'"
-                        x-transition:enter="transition ease-out duration-300"
-                        x-transition:enter-start="opacity-0 transform scale-95"
-                        x-transition:enter-end="opacity-100 transform scale-100"
-                    >
-                        <div class="bg-blue-100 w-16 h-16 rounded-xl flex items-center justify-center mb-5 group-hover:bg-blue-200 transition-colors duration-300">
-                            <i class="fas fa-warehouse text-blue-600 text-2xl"></i>
-                        </div>
-                        <h3 class="text-xl font-bold text-gray-800 mb-3">Хранение</h3>
-                        <p class="text-gray-600 mb-4">Современные складские помещения с контролем температуры и влажности для любых типов грузов.</p>
-                        <a href="/services/index.html#storage" class="text-primary font-medium inline-flex items-center group-hover:underline">
-                            Подробнее
-                            <i class="fas fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform duration-300"></i>
-                        </a>
-                    </div>
-
-                    <!-- Product Search Service -->
-                    <div 
-                        class="service-card group" 
-                        x-show="activeTab === 'all' || activeTab === 'support'"
-                        x-transition:enter="transition ease-out duration-300"
-                        x-transition:enter-start="opacity-0 transform scale-95"
-                        x-transition:enter-end="opacity-100 transform scale-100"
-                    >
-                        <div class="bg-blue-100 w-16 h-16 rounded-xl flex items-center justify-center mb-5 group-hover:bg-blue-200 transition-colors duration-300">
-                            <i class="fas fa-search text-blue-600 text-2xl"></i>
-                        </div>
-                        <h3 class="text-xl font-bold text-gray-800 mb-3">Поиск товара</h3>
-                        <p class="text-gray-600 mb-4">Помощь в поиске надежных поставщиков и качественных товаров на китайских торговых площадках.</p>
-                        <a href="/services/index.html#product-search" class="text-primary font-medium inline-flex items-center group-hover:underline">
-                            Подробнее
-                            <i class="fas fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform duration-300"></i>
-                        </a>
-                    </div>
-
-                    <!-- Factory Finding Service -->
-                    <div 
-                        class="service-card group" 
-                        x-show="activeTab === 'all' || activeTab === 'support'"
-                        x-transition:enter="transition ease-out duration-300"
-                        x-transition:enter-start="opacity-0 transform scale-95"
-                        x-transition:enter-end="opacity-100 transform scale-100"
-                    >
-                        <div class="relative">
-                            <div class="bg-blue-100 w-16 h-16 rounded-xl flex items-center justify-center mb-5 group-hover:bg-blue-200 transition-colors duration-300">
-                                <i class="fas fa-industry text-blue-600 text-2xl"></i>
-                            </div>
-                            <span class="bg-purple-100 text-purple-800 text-xs font-medium px-2.5 py-0.5 rounded absolute top-0 right-0">Скоро</span>
-                        </div>
-                        <h3 class="text-xl font-bold text-gray-800 mb-3">Найти фабрику</h3>
-                        <p class="text-gray-600 mb-4">Поиск производителей в Китае, проверка фабрик и организация производства под ваши требования.</p>
-                        <a href="/services/index.html#factory-finding" class="text-primary font-medium inline-flex items-center group-hover:underline">
-                            Подробнее
-                            <i class="fas fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform duration-300"></i>
-                        </a>
-                    </div>
-
-                    <!-- Money Transfer Service -->
-                    <div 
-                        class="service-card group" 
-                        x-show="activeTab === 'all' || activeTab === 'financial'"
-                        x-transition:enter="transition ease-out duration-300"
-                        x-transition:enter-start="opacity-0 transform scale-95"
-                        x-transition:enter-end="opacity-100 transform scale-100"
-                    >
-                        <div class="bg-blue-100 w-16 h-16 rounded-xl flex items-center justify-center mb-5 group-hover:bg-blue-200 transition-colors duration-300">
-                            <i class="fas fa-money-bill-transfer text-blue-600 text-2xl"></i>
-                        </div>
-                        <h3 class="text-xl font-bold text-gray-800 mb-3">Перевод денег</h3>
-                        <p class="text-gray-600 mb-4">Безопасные денежные переводы в Китай для расчетов с поставщиками с минимальными комиссиями.</p>
-                        <a href="/services/index.html#money-transfer" class="text-primary font-medium inline-flex items-center group-hover:underline">
-                            Подробнее
-                            <i class="fas fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform duration-300"></i>
-                        </a>
-                    </div>
-                </div>
-
-                <!-- CTA Button -->
-                <div class="text-center mt-12">
-                    <a href="/contact/index.html" class="inline-block bg-primary hover:bg-blue-700 text-white font-medium py-3 px-8 rounded-full transition duration-300">
-                        Получить консультацию
-                    </a>
-                </div>
-            </div>
-
-            <style>
-                .service-card {
-                    background: white;
-                    border-radius: 12px;
-                    padding: 2rem;
-                    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
-                    transition: all 0.3s ease;
-                    height: 100%;
-                }
-                
-                .service-card:hover {
-                    transform: translateY(-5px);
-                    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
-                }
-            </style>
-        </section>
-
-        <section id="team-short" class="py-16 bg-white">
-            <div class="container mx-auto px-4">
-                <h2 class="text-3xl font-bold text-center text-dark mb-4">Наша команда</h2>
-                <p class="text-gray-600 text-center max-w-2xl mx-auto mb-12">
-                    Познакомьтесь с ключевыми специалистами, которые помогают вам в логистике
-                </p>
-                
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-                    
-                    <!-- Яна -->
-                    <div class="team-card bg-gray-50 rounded-xl overflow-hidden transition-all duration-300 relative">
-                        <div class="h-64 bg-gray-200 relative">
-                            <img src="/assets/images/staff/Яна.jpg" alt="Яна" class="w-full h-full object-cover">
-                        </div>
-                        <div class="p-6">
-                            <h3 class="text-xl font-bold text-dark">Яна</h3>
-                            <p class="text-primary font-medium mb-2">Директор</p>
-                            <p class="text-gray-600 text-sm">15+ лет в международной логистике. Основала Cargo891 в 2012 году.</p>
-                        </div>
-                    </div>
-
-                    <!-- Александр -->
-                    <div class="team-card bg-gray-50 rounded-xl overflow-hidden transition-all duration-300 relative">
-                        <div class="h-64 bg-gray-200 relative">
-                            <img src="/assets/images/staff/Александр.jpg" alt="Александр" class="w-full h-full object-cover">
-                        </div>
-                        <div class="p-6">
-                            <h3 class="text-xl font-bold text-dark">Александр</h3>
-                            <p class="text-primary font-medium mb-2">Генеральный директор</p>
-                            <p class="text-gray-600 text-sm">Руководитель по оптимизации логистических процессов.</p>
-                        </div>
-                    </div>
-
-                    <!-- Настя -->
-                    <div class="team-card bg-gray-50 rounded-xl overflow-hidden transition-all duration-300 relative">
-                        <div class="h-64 bg-gray-200 relative">
-                            <img src="/assets/images/staff/Настя.jpg" alt="Настя" class="w-full h-full object-cover">
-                        </div>
-                        <div class="p-6">
-                            <h3 class="text-xl font-bold text-dark">Настя</h3>
-                            <p class="text-primary font-medium mb-2">Операционный менеджер</p>
-                            <p class="text-gray-600 text-sm">Менеджер по работе с клиентами и сопровождению логистических услуг.</p>
-                        </div>
-                    </div>
-
-                    <!-- Андрей -->
-                    <div class="team-card bg-gray-50 rounded-xl overflow-hidden transition-all duration-300 relative">
-                        <div class="h-64 bg-gray-200 relative">
-                            <img src="/assets/images/staff/Андрей.jpg" alt="Андрей" class="w-full h-full object-cover">
-                        </div>
-                        <div class="p-6">
-                            <h3 class="text-xl font-bold text-dark">Андрей</h3>
-                            <p class="text-primary font-medium mb-2">Специалист по упаковке</p>
-                            <p class="text-gray-600 text-sm">Специалист по упаковке, маркировке и подготовке грузов к отправке.</p>
-                        </div>
-                    </div>
-
-                </div>
-
-                <div class="text-center mt-12">
-                    <a href="/about/index.html" class="inline-flex items-center text-primary font-semibold hover:underline">
-                        Смотреть всех сотрудников
-                        <i class="fas fa-arrow-right ml-2"></i>
-                    </a>
-                </div>
+                <ul class="service-grid">
+                    <li><a href="/services/#logistics"><span class="num">01</span><h3>Логистика</h3><p>Полный комплекс логистических услуг: от планирования маршрутов до управления цепочками поставок.</p><span class="link-arrow">Подробнее</span></a></li>
+                    <li><a href="/services/#shipping"><span class="num">02</span><h3>Доставка</h3><p>Быстрая и надежная доставка грузов из Китая любым транспортом: авиа, море, ж/д или авто.</p><span class="link-arrow">Подробнее</span></a></li>
+                    <li><a href="/services/#storage"><span class="num">03</span><h3>Хранение</h3><p>Современные складские помещения с контролем температуры и влажности для любых типов грузов.</p><span class="link-arrow">Подробнее</span></a></li>
+                    <li><a href="/services/#product-search"><span class="num">04</span><h3>Поиск товара</h3><p>Помощь в поиске надежных поставщиков и качественных товаров на китайских торговых площадках.</p><span class="link-arrow">Подробнее</span></a></li>
+                    <li><a href="/services/#factory-finding"><span class="num">05</span><h3>Найти фабрику</h3><p>Поиск производителей в Китае, проверка фабрик и организация производства под ваши требования.</p><span class="link-arrow">Подробнее</span></a></li>
+                    <li><a href="/services/#money-transfer"><span class="num">06</span><h3>Перевод денег</h3><p>Безопасные денежные переводы в Китай для расчетов с поставщиками с минимальными комиссиями.</p><span class="link-arrow">Подробнее</span></a></li>
+                </ul>
             </div>
         </section>
 
-        <!-- Why Choose Us -->
-        <section class="py-16 bg-gray-100">
-            <div class="container mx-auto px-4">
-                <div class="flex flex-col lg:flex-row items-center">
-                    <div class="lg:w-1/2 mb-10 lg:mb-0 lg:pr-12">
-                        <h2 class="text-3xl font-bold text-dark mb-6">Почему выбирают нас</h2>
-                        <p class="text-gray-600 mb-6">Более 10 лет мы предоставляем качественные логистические услуги, помогая бизнесу развиваться и расширять границы.</p>
-                        
-                        <div class="space-y-6">
-                            <div class="flex items-start">
-                                <div class="bg-primary rounded-full p-2 mr-4">
-                                    <i class="fas fa-check text-white"></i>
-                                </div>
-                                <div>
-                                    <h3 class="text-lg font-bold text-dark mb-1">Собственная таможенная очистка</h3>
-                                    <p class="text-gray-600">Минимизируем риски и сроки прохождения таможни</p>
-                                </div>
-                            </div>
-                            
-                            <div class="flex items-start">
-                                <div class="bg-primary rounded-full p-2 mr-4">
-                                    <i class="fas fa-check text-white"></i>
-                                </div>
-                                <div>
-                                    <h3 class="text-lg font-bold text-dark mb-1">Персональный менеджер</h3>
-                                    <p class="text-gray-600">Каждый клиент получает персонального менеджера 24/7</p>
-                                </div>
-                            </div>
-                            
-                            <div class="flex items-start">
-                                <div class="bg-primary rounded-full p-2 mr-4">
-                                    <i class="fas fa-check text-white"></i>
-                                </div>
-                                <div>
-                                    <h3 class="text-lg font-bold text-dark mb-1">Фиксированные сроки доставки</h3>
-                                    <p class="text-gray-600">Соблюдаем оговоренные сроки с гарантией ответственности</p>
-                                </div>
-                            </div>
-
-                            <div class="flex items-start">
-                                <div class="bg-primary rounded-full p-2 mr-4">
-                                    <i class="fas fa-check text-white"></i>
-                                </div>
-                                <div>
-                                    <h3 class="text-lg font-bold text-dark mb-1">Прозрачное отслеживание</h3>
-                                    <p class="text-gray-600">Вы всегда видите, где находится ваш груз благодаря онлайн-трекингу</p>
-                                </div>
-                            </div>                            
-                        </div>
+        <!-- 4. Advantages + process -->
+        <section class="section section--soft" aria-labelledby="why-title">
+            <div class="wrap">
+                <div class="split">
+                    <div class="section-head">
+                        <p class="eyebrow">Почему мы</p>
+                        <h2 id="why-title">Почему выбирают Cargo891</h2>
+                        <p>Более 10 лет мы предоставляем качественные логистические услуги, помогая бизнесу развиваться и расширять границы.</p>
                     </div>
-                    
-                    <div x-data="{ current: 0, images: ['assets/images/office-worker-1080x810.jpg', 'assets/images/about-us-1.jpg'] }"
-                        class="lg:w-1/2 relative rounded-lg overflow-hidden">
-
-                        <!-- Images -->
-                        <img :src="images[current]" alt="Наш офис" class="w-full h-auto rounded-lg transition-opacity duration-700">
-
-                        <!-- Next button -->
-                        <button @click="current = (current + 1) % images.length"
-                                class="absolute top-1/2 right-2 -translate-y-1/2 bg-white bg-opacity-50 rounded-full p-2 hover:bg-opacity-80">
-                            &#10095;
-                        </button>
-                    </div>
-
+                    <ul class="adv-grid">
+                        <li><h3>Собственная таможенная очистка</h3><p>Минимизируем риски и сроки прохождения таможни.</p></li>
+                        <li><h3>Персональный менеджер</h3><p>Каждый клиент получает персонального менеджера 24/7.</p></li>
+                        <li><h3>Фиксированные сроки доставки</h3><p>Соблюдаем оговоренные сроки с гарантией ответственности.</p></li>
+                        <li><h3>Прозрачное отслеживание</h3><p>Вы всегда видите, где находится ваш груз, благодаря онлайн-трекингу.</p></li>
+                    </ul>
                 </div>
+
+                <h3 class="steps-title">Как мы работаем</h3>
+                <ol class="steps">
+                    <li><h3>Запрос и расчет</h3><p>Вы оставляете заявку, мы рассчитываем стоимость и сроки доставки.</p></li>
+                    <li><h3>Заключение договора</h3><p>Заключаем договор, вы вносите предоплату.</p></li>
+                    <li><h3>Доставка и отслеживание</h3><p>Доставляем груз, вы отслеживаете его в реальном времени.</p></li>
+                    <li><h3>Получение груза</h3><p>Вы получаете груз и оплачиваете оставшуюся часть суммы.</p></li>
+                </ol>
             </div>
         </section>
 
-        <!-- How It Works -->
-        <section class="py-16 bg-white">
-            <div class="container mx-auto px-4">
-                <h2 class="text-3xl font-bold text-center text-dark mb-12">Как мы работаем</h2>
-                
-                <div class="flex flex-col lg:flex-row items-center">
-                    <div class="lg:w-1/2 mb-10 lg:mb-0">
-                        <img src="/assets/images/tracking.jpg" alt="Отслеживание груза" class="rounded-lg shadow-lg">
+        <!-- 5. Video / gallery -->
+        <section class="section" aria-labelledby="video-title">
+            <div class="wrap">
+                <div class="section-head">
+                    <div>
+                        <p class="eyebrow">Галерея</p>
+                        <h2 id="video-title">Смотрите, как мы работаем</h2>
+                        <p>Производства, выставки и встречи с партнёрами в Китае.</p>
                     </div>
-                    
-                    <div class="lg:w-1/2 lg:pl-12">
-                        <div class="flex mb-8">
-                            <div class="bg-primary text-white rounded-full h-12 w-12 flex items-center justify-center mr-6 text-xl font-bold">1</div>
-                            <div>
-                                <h3 class="text-xl font-bold text-dark mb-2">Запрос и расчет</h3>
-                                <p class="text-gray-600">Вы оставляете заявку, мы рассчитываем стоимость и сроки доставки</p>
-                            </div>
-                        </div>
-                        
-                        <div class="flex mb-8">
-                            <div class="bg-primary text-white rounded-full h-12 w-12 flex items-center justify-center mr-6 text-xl font-bold">2</div>
-                            <div>
-                                <h3 class="text-xl font-bold text-dark mb-2">Заключение договора</h3>
-                                <p class="text-gray-600">Заключаем договор, вы вносите предоплату</p>
-                            </div>
-                        </div>
-                        
-                        <div class="flex mb-8">
-                            <div class="bg-primary text-white rounded-full h-12 w-12 flex items-center justify-center mr-6 text-xl font-bold">3</div>
-                            <div>
-                                <h3 class="text-xl font-bold text-dark mb-2">Доставка и отслеживание</h3>
-                                <p class="text-gray-600">Мы доставляем ваш груз, вы можете отслеживать его в реальном времени</p>
-                            </div>
-                        </div>
-                        
-                        <div class="flex">
-                            <div class="bg-primary text-white rounded-full h-12 w-12 flex items-center justify-center mr-6 text-xl font-bold">4</div>
-                            <div>
-                                <h3 class="text-xl font-bold text-dark mb-2">Получение груза</h3>
-                                <p class="text-gray-600">Вы получаете груз и оплачиваете оставшуюся часть суммы</p>
-                            </div>
-                        </div>
-                    </div>
+                    <a class="link-arrow" href="/gallery/">Смотреть галерею</a>
                 </div>
+                <!-- Rendered from /data/gallery.json (newest first).
+                     To add a video later: <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/ID" ...></iframe></div> -->
+                <div class="strip" data-photo-grid="gallery" data-limit="6"></div>
             </div>
         </section>
 
-        <!-- About Company -->
-        <section class="py-16 bg-gray-100">
-            <div class="container mx-auto px-4">
-                <h2 class="text-3xl font-bold text-center text-dark mb-12">О компании Cargo891</h2>
-                
-                <div class="flex flex-col lg:flex-row items-center">
-                    <div class="lg:w-1/2 mb-10 lg:mb-0 lg:pr-8">
-                        <div class="grid grid-cols-2 gap-4">
-                            <img src="/assets/images/about-us-1.jpg" alt="Наш склад" class="rounded-lg shadow-lg">
-                            <img src="/assets/images/about-us-2.jpg" alt="Наша команда" class="rounded-lg shadow-lg mt-8">
+        <!-- 6. About + team -->
+        <section class="section section--soft" aria-labelledby="about-title">
+            <div class="wrap">
+                <div class="about">
+                    <div class="img-frame"><img src="/assets/images/office-worker-1080x810.jpg" alt="Офис Cargo891" width="960" height="753" loading="lazy"></div>
+                    <div class="about__text">
+                        <p class="eyebrow">О компании</p>
+                        <h2 id="about-title" class="h2">Надежный партнер для бизнеса с Китаем</h2>
+                        <div class="prose mt-s">
+                            <p>Cargo891 — профессиональный логистический оператор, специализирующийся на доставке грузов из Китая. Компания основана в 2012 году, и за это время мы накопили значительный опыт в организации грузоперевозок.</p>
+                            <p>Мы предлагаем полный комплекс услуг: от поиска поставщика и выкупа товара до доставки «до двери» с таможенным оформлением. Наши специалисты свободно владеют китайским языком и хорошо понимают местные особенности ведения бизнеса.</p>
                         </div>
-                    </div>
-                    
-                    <div class="lg:w-1/2">
-                        <p class="text-gray-600 mb-6">Cargo891 — это профессиональный логистический оператор, специализирующийся на доставке грузов из Китая. Наша компания была основана в 2012 году и за это время мы накопили значительный опыт в организации грузоперевозок.</p>
-                        
-                        <p class="text-gray-600 mb-6">Мы предлагаем полный комплекс услуг: от поиска поставщика и выкупа товара до доставки "до двери" с таможенным оформлением. Наши специалисты свободно владеют китайским языком и имеют глубокое понимание местных особенностей ведения бизнеса.</p>
-                        
-                        <div class="grid grid-cols-2 gap-6 mb-6">
-                            <div class="bg-white p-4 rounded-lg shadow-sm text-center">
-                                <div class="text-4xl font-bold text-primary mb-2">10+</div>
-                                <div class="text-gray-600">Лет на рынке</div>
-                            </div>
-                            
-                            <div class="bg-white p-4 rounded-lg shadow-sm text-center">
-                                <div class="text-4xl font-bold text-primary mb-2">5000+</div>
-                                <div class="text-gray-600">Довольных клиентов</div>
-                            </div>
-                            
-                            <div class="bg-white p-4 rounded-lg shadow-sm text-center">
-                                <div class="text-4xl font-bold text-primary mb-2">100+</div>
-                                <div class="text-gray-600">Тонн ежемесячно</div>
-                            </div>
-                            
-                            <div class="bg-white p-4 rounded-lg shadow-sm text-center">
-                                <div class="text-4xl font-bold text-primary mb-2">24/7</div>
-                                <div class="text-gray-600">Поддержка клиентов</div>
-                            </div>
-                        </div>
-                        
-                        <a href="/about" class="inline-block bg-primary hover:bg-blue-700 text-white font-medium py-3 px-6 rounded-full transition duration-300">
-                            Узнать больше о нас
-                        </a>
+                        <ul class="stats">
+                            <li><strong>10+</strong><span>лет на рынке</span></li>
+                            <li><strong>1000+</strong><span>довольных клиентов</span></li>
+                            <li><strong>100+</strong><span>тонн ежемесячно</span></li>
+                            <li><strong>24/7</strong><span>поддержка клиентов</span></li>
+                        </ul>
+                        <a href="/about/" class="link-arrow">Подробнее о компании</a>
                     </div>
                 </div>
+
+                <ul class="team team--compact" aria-label="Команда">
+                    <li><div class="img-frame"><img src="/assets/images/staff/Яна.jpg" alt="Яна" loading="lazy"></div><h3>Яна</h3><p class="role">Директор</p></li>
+                    <li><div class="img-frame"><img src="/assets/images/staff/Александр.jpg" alt="Александр" loading="lazy"></div><h3>Александр</h3><p class="role">Генеральный директор</p></li>
+                    <li><div class="img-frame"><img src="/assets/images/staff/Настя.jpg" alt="Настя" loading="lazy"></div><h3>Настя</h3><p class="role">Операционный менеджер</p></li>
+                    <li><div class="img-frame"><img src="/assets/images/staff/Андрей.jpg" alt="Андрей" loading="lazy"></div><h3>Андрей</h3><p class="role">Специалист по упаковке</p></li>
+                </ul>
             </div>
         </section>
 
-        <!-- Video Section -->
-        <section class="py-16 bg-white">
-            <div class="container mx-auto px-4">
-                <h2 class="text-3xl font-bold text-center text-dark mb-12">Смотрите как мы работаем</h2>
-                
-                <div class="max-w-4xl mx-auto">
-                    <div class="aspect-w-16 aspect-h-9 bg-gray-200 rounded-lg shadow-lg overflow-hidden">
-                        <iframe class="w-full h-96" src="https://www.youtube.com/embed/ewDtzPnNwyk" title="О компании Cargo891" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        <!-- 7. Reviews (client messages) -->
+        <section class="section" aria-labelledby="reviews-title">
+            <div class="wrap">
+                <div class="section-head">
+                    <div>
+                        <p class="eyebrow">Отзывы</p>
+                        <h2 id="reviews-title">Что говорят клиенты</h2>
+                        <p>Сообщения клиентов после получения груза.</p>
                     </div>
+                    <a class="link-arrow" href="/reviews/">Все отзывы</a>
                 </div>
+                <div class="shots" data-photo-grid="reviews" data-limit="5" data-item-class="shot"></div>
             </div>
         </section>
 
-        <!-- Blog Preview -->
-        <section class="py-16 bg-gray-100">
-            <div class="container mx-auto px-4">
-                <div class="flex justify-between items-center mb-12">
-                    <h2 class="text-3xl font-bold text-dark">Полезные статьи</h2>
-                    <a href="/blog/index.html" class="text-primary font-medium hover:underline">Смотреть все →</a>
+        <!-- 8. Articles -->
+        <section class="section section--soft section--articles" aria-labelledby="articles-title">
+            <div class="wrap">
+                <div class="section-head">
+                    <div>
+                        <p class="eyebrow">Статьи</p>
+                        <h2 id="articles-title">Полезные статьи</h2>
+                    </div>
+                    <a class="link-arrow" href="/blog/">Все новости и статьи</a>
                 </div>
-                
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                    <div class="bg-white rounded-lg overflow-hidden shadow-lg">
-                        <div class="h-48 bg-gray-200"></div>
-                        <div class="p-6">
-                            <span class="text-sm text-gray-500">12 мая 2023</span>
-                            <h3 class="text-xl font-bold text-dark mt-2 mb-3">Как правильно выбрать поставщика в Китае</h3>
-                            <p class="text-gray-600 mb-4">Рассказываем о ключевых критериях выбора надежного поставщика из Китая и на что обращать внимание при заключении сделки.</p>
-                            <a href="/blog/how-to-choose-supplier" class="text-primary font-medium hover:underline">Читать далее →</a>
-                        </div>
-                    </div>
-                    
-                    <div class="bg-white rounded-lg overflow-hidden shadow-lg">
-                        <div class="h-48 bg-gray-200"></div>
-                        <div class="p-6">
-                            <span class="text-sm text-gray-500">28 апреля 2023</span>
-                            <h3 class="text-xl font-bold text-dark mt-2 mb-3">Новости таможенного регулирования в 2023 году</h3>
-                            <p class="text-gray-600 mb-4">Обзор изменений в таможенном законодательстве, которые важно учитывать при импорте товаров из Китая в текущем году.</p>
-                            <a href="/blog/customs-regulations-2023" class="text-primary font-medium hover:underline">Читать далее →</a>
-                        </div>
-                    </div>
-                    
-                    <div class="bg-white rounded-lg overflow-hidden shadow-lg">
-                        <div class="h-48 bg-gray-200"></div>
-                        <div class="p-6">
-                            <span class="text-sm text-gray-500">15 апреля 2023</span>
-                            <h3 class="text-xl font-bold text-dark mt-2 mb-3">Сравнение способов доставки: авиа, море, жд</h3>
-                            <p class="text-gray-600 mb-4">Подробный анализ различных способов доставки грузов из Китая: плюсы, минусы и рекомендации по выбору оптимального варианта.</p>
-                            <a href="/blog/shipping-methods-comparison" class="text-primary font-medium hover:underline">Читать далее →</a>
-                        </div>
-                    </div>
-                </div>
+                <ul class="article-list">
+                    <li><div class="row"><span class="meta">12 мая 2023</span><div><h3>Как правильно выбрать поставщика в Китае</h3><p>Ключевые критерии выбора надежного поставщика из Китая и на что обращать внимание при заключении сделки.</p></div></div></li>
+                    <li><div class="row"><span class="meta">28 апреля 2023</span><div><h3>Новости таможенного регулирования в 2023 году</h3><p>Изменения в таможенном законодательстве, которые важно учитывать при импорте товаров из Китая.</p></div></div></li>
+                    <li><div class="row"><span class="meta">15 апреля 2023</span><div><h3>Сравнение способов доставки: авиа, море, ж/д</h3><p>Плюсы, минусы и рекомендации по выбору оптимального способа доставки грузов из Китая.</p></div></div></li>
+                </ul>
             </div>
         </section>
 
-        <!-- FAQ Preview -->
-        <section class="py-16 bg-white">
-            <div class="container mx-auto px-4">
-                <h2 class="text-3xl font-bold text-center text-dark mb-12">Часто задаваемые вопросы</h2>
-                
-                <div class="max-w-3xl mx-auto">
-                    <div class="border-b">
-                        <button @click="activeFaq = activeFaq === 1 ? null : 1" class="flex justify-between items-center w-full py-5 text-left">
-                            <span class="text-lg font-medium text-dark">Сколько времени занимает доставка из Китая?</span>
-                            <i class="fas" :class="activeFaq === 1 ? 'fa-minus' : 'fa-plus'"></i>
-                        </button>
-                        <div x-show="activeFaq === 1" class="pb-5 text-gray-600">
-                            <p>Сроки доставки зависят от выбранного способа транспортировки:</p>
-                            <ul class="list-disc pl-5 mt-2">
-                                <li>Авиадоставка: 5-10 дней</li>
-                                <li>ЖД доставка: 18-25 дней</li>
-                                <li>Морская доставка: 35-45 дней</li>
-                                <li>Автодоставка: 20-30 дней</li>
-                            </ul>
-                        </div>
+        <!-- 9. FAQ + contact -->
+        <section class="section" aria-labelledby="contact-title">
+            <div class="wrap contact-split">
+                <div>
+                    <div class="section-head">
+                        <p class="eyebrow">Контакты</p>
+                        <h2 id="contact-title">Свяжитесь с нами</h2>
+                        <p>Ответим на вопросы о доставке, рассчитаем стоимость и сроки.</p>
                     </div>
-                    
-                    <div class="border-b">
-                        <button @click="activeFaq = activeFaq === 2 ? null : 2" class="flex justify-between items-center w-full py-5 text-left">
-                            <span class="text-lg font-medium text-dark">Как происходит таможенное оформление?</span>
-                            <i class="fas" :class="activeFaq === 2 ? 'fa-minus' : 'fa-plus'"></i>
-                        </button>
-                        <div x-show="activeFaq === 2" class="pb-5 text-gray-600">
-                            <p>Мы предоставляем полное таможенное сопровождение. Наши специалисты готовят все необходимые документы, рассчитывают таможенные платежи и сопровождают груз на всех этапах таможенного оформления. От вас потребуется только предоставить необходимые документы и информацию о грузе.</p>
-                        </div>
-                    </div>
-                    
-                    <div class="border-b">
-                        <button @click="activeFaq = activeFaq === 3 ? null : 3" class="flex justify-between items-center w-full py-5 text-left">
-                            <span class="text-lg font-medium text-dark">Какой минимальный вес для отправки?</span>
-                            <i class="fas" :class="activeFaq === 3 ? 'fa-minus' : 'fa-plus'"></i>
-                        </button>
-                        <div x-show="activeFaq === 3" class="pb-5 text-gray-600">
-                            <p>Минимальный вес зависит от способа доставки:</p>
-                            <ul class="list-disc pl-5 mt-2">
-                                <li>Авиадоставка: от 1 кг</li>
-                                <li>ЖД доставка: от 100 кг</li>
-                                <li>Морская доставка: от 1 контейнера или сборный груз от 1 м³</li>
-                                <li>Автодоставка: от 100 кг</li>
-                            </ul>
-                        </div>
-                    </div>
-                    
-                    <div class="border-b">
-                        <button @click="activeFaq = activeFaq === 4 ? null : 4" class="flex justify-between items-center w-full py-5 text-left">
-                            <span class="text-lg font-medium text-dark">Как я могу отследить свой груз?</span>
-                            <i class="fas" :class="activeFaq === 4 ? 'fa-minus' : 'fa-plus'"></i>
-                        </button>
-                        <div x-show="activeFaq === 4" class="pb-5 text-gray-600">
-                            <p>После отправки груза мы предоставляем трек-номер для отслеживания. Вы можете отслеживать статус вашего груза:</p>
-                            <ul class="list-disc pl-5 mt-2">
-                                <li>Через специальную форму на нашем сайте</li>
-                                <li>По телефону у вашего персонального менеджера</li>
-                                <li>Через мобильное приложение (доступно для iOS и Android)</li>
-                                <li>Через уведомления по email или WhatsApp</li>
-                            </ul>
-                        </div>
+                    <dl class="contact-list">
+                        <div><dt>Телефон</dt><dd><a href="tel:+8615174699042">+86 151 7469 9042</a></dd></div>
+                        <div><dt>Email</dt><dd><a href="mailto:smlw201314@163.com">smlw201314@163.com</a></dd></div>
+                        <div><dt>Часы работы</dt><dd>Пн–Пт: 9:00–18:00</dd></div>
+                        <div><dt>Склад</dt><dd>Склад 891, блок 1, здание 8, район Тунфу 5, улица Футянь, г. Иу</dd></div>
+                    </dl>
+                    <div class="qr-row">
+                        <figure><img src="/assets/images/WhatsApp-QR-Code.png" alt="QR-код WhatsApp" loading="lazy">WhatsApp</figure>
+                        <figure><img src="/assets/images/WeChat-QR-Code.png" alt="QR-код WeChat" loading="lazy">WeChat</figure>
                     </div>
                 </div>
-                
-                <div class="text-center mt-8">
-                    <a href="/faq" class="inline-block bg-primary hover:bg-blue-700 text-white font-medium py-3 px-8 rounded-full transition duration-300">
-                        Смотреть все вопросы
-                    </a>
-                </div>
-            </div>
-        </section>
 
-        <!-- Contact Section -->
-        <section class="py-16 bg-gray-100">
-            <div class="container mx-auto px-4">
-                <h2 class="text-3xl font-bold text-center text-dark mb-12">Свяжитесь с нами</h2>
-                
-                <div class="flex flex-col lg:flex-row">
-                    <div class="lg:w-1/2 mb-10 lg:mb-0 lg:pr-12">
-                        <form class="bg-white p-8 rounded-lg shadow-lg">
-                            <div class="mb-6">
-                                <label for="name" class="block text-dark font-medium mb-2">Ваше имя</label>
-                                <input disabled type="text" id="name" class="w-full border rounded-lg py-3 px-4 focus:outline-none focus:ring-2 focus:ring-primary">
+                <div>
+                    <h3 class="h3 mb-xs">Часто задаваемые вопросы</h3>
+                    <div class="faq">
+                        <details>
+                            <summary>Сколько времени занимает доставка из Китая?</summary>
+                            <div class="faq__body">
+                                <p>Сроки доставки зависят от выбранного способа транспортировки:</p>
+                                <ul><li>Авиадоставка: 5–10 дней</li><li>ЖД доставка: 18–25 дней</li><li>Морская доставка: 35–45 дней</li><li>Автодоставка: 20–30 дней</li></ul>
                             </div>
-                            
-                            <div class="mb-6">
-                                <label for="email" class="block text-dark font-medium mb-2">Email</label>
-                                <input disabled type="email" id="email" class="w-full border rounded-lg py-3 px-4 focus:outline-none focus:ring-2 focus:ring-primary">
+                        </details>
+                        <details>
+                            <summary>Как происходит таможенное оформление?</summary>
+                            <div class="faq__body"><p>Мы предоставляем полное таможенное сопровождение. Наши специалисты готовят все необходимые документы, рассчитывают таможенные платежи и сопровождают груз на всех этапах таможенного оформления. От вас потребуется только предоставить необходимые документы и информацию о грузе.</p></div>
+                        </details>
+                        <details>
+                            <summary>Какой минимальный вес для отправки?</summary>
+                            <div class="faq__body">
+                                <p>Минимальный вес зависит от способа доставки:</p>
+                                <ul><li>Авиадоставка: от 1 кг</li><li>ЖД доставка: от 100 кг</li><li>Морская доставка: от 1 контейнера или сборный груз от 1 м³</li><li>Автодоставка: от 100 кг</li></ul>
                             </div>
-                            
-                            <div class="mb-6">
-                                <label for="phone" class="block text-dark font-medium mb-2">Телефон</label>
-                                <input disabled type="tel" id="phone" class="w-full border rounded-lg py-3 px-4 focus:outline-none focus:ring-2 focus:ring-primary">
+                        </details>
+                        <details>
+                            <summary>Как я могу отследить свой груз?</summary>
+                            <div class="faq__body">
+                                <p>После отправки груза мы предоставляем трек-номер для отслеживания. Вы можете отслеживать статус вашего груза:</p>
+                                <ul><li>Через специальную форму на нашем сайте</li><li>По телефону у вашего персонального менеджера</li><li>Через мобильное приложение (доступно для iOS и Android)</li><li>Через уведомления по email или WhatsApp</li></ul>
                             </div>
-                            
-                            <div class="mb-6">
-                                <label for="message" class="block text-dark font-medium mb-2">Сообщение</label>
-                                <textarea id="message" rows="4" class="w-full border rounded-lg py-3 px-4 focus:outline-none focus:ring-2 focus:ring-primary"></textarea>
-                            </div>
-                            
-                            <button disabled type="submit" class="w-full bg-primary hover:bg-blue-700 text-white font-bold py-3 px-4 rounded-lg transition duration-300">
-                                Отправить сообщение
-                            </button>
-                        </form>
+                        </details>
                     </div>
-                    
-                    <div class="lg:w-1/2">
-                        <div class="bg-white p-8 rounded-lg shadow-lg h-full">
-                            <h3 class="text-xl font-bold text-dark mb-6">Контактная информация</h3>
-                            
-                            <div class="space-y-6">
-                                <div class="flex items-start">
-                                    <div class="bg-primary rounded-full py-3 px-4 mr-4">
-                                        <i class="fas fa-envelope text-white"></i>
-                                    </div>
-                                    <div>
-                                        <h4 class="text-lg font-medium text-dark">Email</h4>
-                                        <a href="mailto:smlw201314@163.com" class="text-gray-600 hover:text-primary">smlw201314@163.com</a>
-                                    </div>
-                                </div>
-                                
-                                <div class="flex items-start">
-                                    <div class="bg-primary rounded-full py-3 px-4  mr-4">
-                                        <i class="fas fa-phone-alt text-white"></i>
-                                    </div>
-                                    <div>
-                                        <h4 class="text-lg font-medium text-dark">Телефон</h4>
-                                        <a href="tel:+8615174699042" class="text-gray-600 hover:text-primary">+8 (615) 174-699-042</a>
-                                    </div>
-                                </div>
-                                
-                                <div class="flex items-start">
-                                    <div class="bg-primary rounded-full py-3 px-4 mr-4">
-                                        <i class="fas fa-map-marker-alt w-4 text-center text-white"></i>
-                                    </div>
-                                    <div>
-                                        <h4 class="text-lg font-medium text-dark">Адрес</h4>
-                                        <p class="text-gray-600">г. Москва, ул. Логистическая, д. 8</p>
-                                    </div>
-                                </div>
-                                
-                                <div class="pt-4">
-                                    <h4 class="text-lg font-medium text-dark mb-4">Мы в мессенджерах</h4>
-                                    <div class="flex space-x-6">
-                                        <div class="text-center">
-                                            <img src="/assets/images/WhatsApp-QR-Code.png" alt="WhatsApp QR Code" class="w-32 h-32 mx-auto mb-2">
-                                            <span class="text-gray-600">WhatsApp</span>
-                                        </div>
-                                        <div class="text-center">
-                                            <img src="/assets/images/WeChat-QR-Code.png" alt="WeChat QR Code" class="w-32 h-32 mx-auto mb-2">
-                                            <span class="text-gray-600">WeChat</span>
-                                        </div>
-                                    </div>
-                                </div>
-                                
-                                <div class="pt-4">
-                                    <h4 class="text-lg font-medium text-dark mb-4">Мы в соцсетях</h4>
-                                    <div class="flex space-x-4">
-                                        <a href="#" class="bg-gray-200 hover:bg-primary hover:text-white w-10 h-10 rounded-full flex items-center justify-center transition duration-300">
-                                            <i class="fab fa-vk"></i>
-                                        </a>
-                                        <a href="#" class="bg-gray-200 hover:bg-primary hover:text-white w-10 h-10 rounded-full flex items-center justify-center transition duration-300">
-                                            <i class="fab fa-telegram"></i>
-                                        </a>
-                                        <a href="#" class="bg-gray-200 hover:bg-primary hover:text-white w-10 h-10 rounded-full flex items-center justify-center transition duration-300">
-                                            <i class="fab fa-youtube"></i>
-                                        </a>
-                                        <a href="#" class="bg-gray-200 hover:bg-primary hover:text-white w-10 h-10 rounded-full flex items-center justify-center transition duration-300">
-                                            <i class="fab fa-instagram"></i>
-                                        </a>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+                    <a href="/contact/#faq" class="link-arrow mt-m">Все вопросы и контакты</a>
                 </div>
             </div>
         </section>
     </main>
 
-    <!-- Footer -->
-    <footer id="footer-wrapper" class="bg-dark text-white py-12"></footer>
-    <script src="/assets/js/main.js"></script>
+    <footer id="site-footer" class="site-footer"></footer>
 </body>
 </html>

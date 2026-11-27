@@ -1,195 +1,58 @@
 <!DOCTYPE html>
-<html lang="ru" x-data="{ 
-    mobileMenuOpen: false, 
-    servicesDropdownOpen: false, 
-    blogDropdownOpen: false,
-    currentLanguage: 'ru',
-    activeTestimonial: 0,
-    activeFaq: null,
-    teamMemberHover: null,
-    timelineTab: 'history'
-  }" 
-  x-init="
-    $watch('activeTestimonial', value => {
-      setInterval(() => activeTestimonial = (activeTestimonial + 1) % 3, 5000)
-    })
-  ">
+<html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Галерея - Cargo891 - Логистика и доставка грузов из Китая</title>
-    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <link rel="stylesheet" href="/assets/css/styles.css">
-    <script src="/assets/js/localTailwind.js"></script>
-    <style>
-        .gallery-item {
-            transition: all 0.3s ease;
-            break-inside: avoid;
-            margin-bottom: 1.5rem;
-        }
-        .gallery-item:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
-        }
-        .gallery-image {
-            transition: transform 0.5s ease;
-        }
-        .gallery-item:hover .gallery-image {
-            transform: scale(1.05);
-        }
-        .gallery-grid {
-            column-count: 3;
-            column-gap: 1.5rem;
-        }
-        @media (max-width: 1024px) {
-            .gallery-grid {
-                column-count: 2;
-            }
-        }
-        @media (max-width: 640px) {
-            .gallery-grid {
-                column-count: 1;
-            }
-        }
-    </style>
+    <meta name="description" content="Фотографии Cargo891: визиты на производства, выставки и встречи с партнёрами в Китае.">
+    <link rel="icon" href="/assets/images/logo-sm.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Montserrat:wght@500;600;700&display=swap">
+    <link rel="stylesheet" href="/assets/css/site.css">
+    <script defer src="/assets/js/main.js"></script>
 </head>
-<body class="bg-gray-50">
-    <!-- Header -->
-    <header id="header-wrapper" class="bg-white shadow-md sticky top-0 z-50"></header>
+<body>
+    <header id="site-header" class="site-header"></header>
 
     <main>
-        <!-- Hero Section -->
-        <section class="relative py-20 lg:py-32 overflow-hidden bg-gradient-to-r from-blue-800 to-primary" style="background-image: url('assets/images/header-bg.jpg'); background-size: cover; background-position: center;">
-            <!-- Gradient + SVG overlay -->
-            <div class="absolute inset-0 bg-gradient-to-r from-blue-800 to-primary opacity-80"></div>
-            <div class="absolute inset-0 opacity-20">
-                <div class="absolute inset-0" style="background-image: url('data:image/svg+xml,%3Csvg width=&quot;60&quot; height=&quot;60&quot; viewBox=&quot;0 0 60 60&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;%3E%3Cg fill=&quot;none&quot; fill-rule=&quot;evenodd&quot;%3E%3Cg fill=&quot;%23ffffff&quot; fill-opacity=&quot;0.1&quot;%3E%3Cpath d=&quot;M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z&quot;/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');"></div>
-            </div>
-            <div class="container mx-auto px-4 relative z-10">
-                <div class="flex flex-col lg:flex-row items-center">
-                    <div class="lg:w-1/2 text-center lg:text-left text-white">
-                        <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-6">Галерея работ</h1>
-                        <p class="text-xl text-blue-100 mb-8 max-w-lg mx-auto lg:mx-0">Посмотрите примеры наших успешных проектов по доставке грузов из Китая. Более 5000 реализованных заказов.</p>
-                        <div class="flex flex-wrap gap-4 justify-center lg:justify-start">
-                            <a href="#gallery" class="bg-white text-primary hover:bg-blue-50 font-semibold py-3 px-6 rounded-lg transition-all duration-300 transform hover:-translate-y-1">Смотреть галерею</a>
-                        </div>
-                    </div>
-                    <div class="lg:w-1/2 mt-12 lg:mt-0 flex justify-center">
-                        <div class="relative">
-                            <div class="absolute -inset-4 bg-primary rounded-xl opacity-20 blur-lg"></div>
-                            <div class="relative bg-white rounded-xl shadow-2xl p-8 max-w-md">
-                                <img src="/assets/images/gallery/1.jpg" alt="Пример работы" class="w-full h-64 object-cover rounded-lg">
-                                <div class="mt-4 text-center">
-                                    <p class="font-bold text-dark">Доставка оборудования</p>
-                                    <p class="text-gray-500 text-sm">Из Шанхая в Москву</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+        <section class="page-head">
+            <div class="wrap">
+                <nav class="breadcrumbs" aria-label="Навигационная цепочка"><a href="/">Главная</a><span aria-hidden="true">/</span><span>Галерея</span></nav>
+                <h1>Галерея работ</h1>
+                <p>Визиты на производства, выставки и встречи с партнёрами в Китае — наша работа для клиентов на фотографиях.</p>
             </div>
         </section>
 
-        <!-- Gallery Section -->
-        <section id="gallery" class="py-16 bg-white">
-            <div class="container mx-auto px-4">
-                <div class="flex flex-col md:flex-row justify-between items-center mb-12">
-                    <h2 class="text-3xl font-bold text-dark mb-4 md:mb-0">Галерея работ</h2>
-                    <div class="flex justify-end md:mt-0">
-                        <select x-model="sort" 
-                                class="border border-gray-300 rounded-lg py-2 pl-3 pr-10 focus:outline-none focus:ring-2 focus:ring-primary">
+        <section class="section section--first" id="gallery">
+            <div class="wrap">
+                <div class="toolbar">
+                    <a class="link-arrow" href="/blog/">Новости с описаниями фото</a>
+                    <label><span class="sr-only">Сортировка</span>
+                        <select id="gallery-sort">
                             <option value="new">Сначала новые</option>
                             <option value="old">Сначала старые</option>
                         </select>
-                    </div>
+                    </label>
                 </div>
-
-                <div x-data="{
-                        images: [],
-                        selectedImage: null,
-                        sort: 'new',
-                        async init() {
-                            const res = await fetch('data/gallery.json');
-                            const data = await res.json();
-                            this.images = data.images;
-                        },
-                        get sortedImages() {
-                            return this.sort === 'new' 
-                                ? [...this.images].reverse() 
-                                : this.images;
-                        }
-                    }"
-                    class="gallery-grid relative">
-                    
-                    <template x-for="i in sortedImages" :key="i">
-                        <div class="gallery-item rounded-xl overflow-hidden cursor-pointer"
-                            @click="selectedImage = `assets/images/gallery/${i}.jpg`">
-                            <img :src="`assets/images/gallery/${i}.jpg`"
-                                :alt="`Пример работы ${i}`"
-                                class="w-full h-auto object-cover rounded-xl gallery-image">
-                        </div>
-                    </template>
-
-                    <!-- ✅ Lightbox moved inside same component -->
-                    <div x-show="selectedImage"
-                        x-transition
-                        class="fixed inset-0 bg-black bg-opacity-80 flex items-center justify-center z-50"
-                        @click="selectedImage = null">
-                        <img :src="selectedImage" class="max-w-full max-h-full rounded-lg shadow-lg">
-                        <button class="absolute top-6 right-6 text-white text-3xl" 
-                                @click.stop="selectedImage = null">
-                            &times;
-                        </button>
-                    </div>
-                </div>
+                <div class="masonry" data-photo-grid="gallery" data-sort="#gallery-sort"></div>
             </div>
         </section>
 
-        <!-- Stats Section -->
-        <section class="py-16 bg-white">
-            <div class="container mx-auto px-4">
-                <div class="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8">
-                    <div class="bg-gray-50 rounded-xl p-6 text-center">
-                        <div class="text-4xl md:text-5xl font-bold text-primary mb-2">5000+</div>
-                        <div class="text-gray-600">Выполненных заказов</div>
-                    </div>
-                    <div class="bg-gray-50 rounded-xl p-6 text-center">
-                        <div class="text-4xl md:text-5xl font-bold text-primary mb-2">98%</div>
-                        <div class="text-gray-600">В срок</div>
-                    </div>
-                    <div class="bg-gray-50 rounded-xl p-6 text-center">
-                        <div class="text-4xl md:text-5xl font-bold text-primary mb-2">99.8%</div>
-                        <div class="text-gray-600">Без повреждений</div>
-                    </div>
-                    <div class="bg-gray-50 rounded-xl p-6 text-center">
-                        <div class="text-4xl md:text-5xl font-bold text-primary mb-2">95%</div>
-                        <div class="text-gray-600">Постоянных клиентов</div>
-                    </div>
+        <section class="cta-band">
+            <div class="wrap">
+                <div>
+                    <h2>Хотите стать частью нашей галереи успеха?</h2>
+                    <p>Расскажите о задаче — подберем решение и рассчитаем стоимость.</p>
+                </div>
+                <div class="btn-row">
+                    <a href="/contact/" class="btn btn--primary">Связаться с нами</a>
+                    <a href="/services/" class="btn btn--light">Посмотреть услуги</a>
                 </div>
             </div>
         </section>
-
-        <!-- CTA Section -->
-        <section class="relative py-16 bg-primary text-white" style="background-image: url('assets/images/header-bg.jpg'); background-size: cover; background-position: center;">
-            <div class="absolute inset-0 bg-blue-800 opacity-80"></div>
-
-            <div class="container mx-auto px-4 text-center relative z-10">
-                <h2 class="text-3xl font-bold mb-6 text-white">Хотите стать частью нашей галереи успеха?</h2>
-                <p class="text-xl text-white max-w-2xl mx-auto mb-8">Присоединяйтесь к тысячам предпринимателей, которые уже используют наши логистические услуги</p>
-                <div class="flex flex-col sm:flex-row gap-4 justify-center">
-                    <a href="/contact/index.html" class="bg-white text-primary hover:bg-blue-50 font-semibold py-3 px-8 rounded-lg transition-all duration-300 transform hover:-translate-y-1">Связаться с нами</a>
-                    <a href="/services/index.html" class="border-2 border-white text-white hover:bg-white hover:bg-opacity-10 font-semibold py-3 px-8 rounded-lg transition-all duration-300">Посмотреть услуги</a>
-                </div>
-            </div>
-        </section>
-
     </main>
 
-    <!-- Footer -->
-    <footer id="footer-wrapper" class="bg-dark text-white py-12"></footer>
-    
-    <script src="/assets/js/main.js"></script>
+    <footer id="site-footer" class="site-footer"></footer>
 </body>
 </html>
